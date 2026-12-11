@@ -1,0 +1,214 @@
+/* ===== PAGE PROJETS (le CSS commun est dans style.css) ===== */
+
+/* Défilement doux quand on clique sur la flèche */
+html {
+    scroll-behavior: smooth;
+}
+
+/* ===== SECTION PLEIN ÉCRAN ===== */
+.hero {
+    height: calc(100vh - 83px);   /* hauteur de l'écran moins le header */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-nom {
+    position: relative;
+}
+
+/* Les deux calques ont exactement le même style de texte */
+.nom-fond,
+.nom-lumiere {
+    font-family: var(--police-titre);
+    font-weight: 500;
+    font-size: clamp(5rem, 24vw, 30rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    margin: 0;
+}
+
+/* Calque du dessous : gris très sombre, presque invisible */
+.nom-fond {
+    color: #262626;
+    pointer-events: none;
+}
+
+/* Calque du dessus : blanc, mais caché par un masque.
+   Le masque est un halo rond qui suit la souris (--x et --y changent avec le JS) */
+.nom-lumiere {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: var(--blanc);
+    text-shadow: 0 0 40px rgba(183, 48, 255, 0.6);
+    -webkit-mask-image: radial-gradient(circle 220px at var(--x, -500px) var(--y, -500px), black 0%, transparent 100%);
+    mask-image: radial-gradient(circle 220px at var(--x, -500px) var(--y, -500px), black 0%, transparent 100%);
+}
+
+/* ===== VAGUE DE LETTRES ===== */
+.lettre {
+    display: inline-block;
+    transition: transform 0.3s, color 0.3s;
+}
+
+/* La lettre survolée monte beaucoup et devient violette */
+.lettre.monte {
+    transform: translateY(-40px);
+}
+
+.nom-lumiere .lettre.monte {
+    color: var(--violet);
+}
+
+/* Les lettres voisines montent un peu : ça crée la vague */
+.lettre.voisin {
+    transform: translateY(-15px);
+}
+
+/* ===== FLÈCHE ===== */
+.fleche {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: var(--police-titre);
+    font-size: 40px;
+    color: #8a8a8a;
+    animation: rebond 1.5s infinite;
+}
+
+.fleche:hover {
+    color: var(--violet);
+}
+
+@keyframes rebond {
+    0%, 100% { bottom: 30px; }
+    50%      { bottom: 45px; }
+}
+
+/* ===== LISTE DES PROJETS ===== */
+.projets {
+    padding: 100px 2.4%;
+    border-top: 1px solid var(--bordure);
+}
+
+.titre-projets {
+    font-family: var(--police-titre);
+    font-weight: 500;
+    font-size: clamp(3rem, 7vw, 8rem);
+    color: var(--blanc);
+    margin-bottom: 50px;
+}
+
+.projets-grille {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.projet img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border: 1px solid var(--bordure);
+    margin-bottom: 20px;
+}
+
+.projet-tags {
+    display: block;
+    font-family: var(--police-titre);
+    text-transform: uppercase;
+    font-size: clamp(0.9rem, 1.1vw, 1.2rem);
+    color: #8a8a8a;
+    margin-bottom: 6px;
+}
+
+.projet h3 {
+    font-family: var(--police-titre);
+    font-weight: 400;
+    font-size: clamp(1.5rem, 2vw, 2.3rem);
+    color: var(--blanc);
+    margin-bottom: 8px;
+}
+
+.projet p {
+    font-family: var(--police-sans);
+    font-size: clamp(1rem, 1.3vw, 1.5rem);
+    color: #8a8a8a;
+}
+
+/* Le titre devient violet au survol du projet */
+.projet:hover h3 {
+    color: var(--violet);
+}
+
+/* ===== BOUTONS DE FILTRE ===== */
+.filtres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 50px;
+}
+
+.filtre {
+    padding: 12px 24px;
+    border: 1px solid var(--bordure);
+    border-radius: 40px;
+    background: none;
+    cursor: pointer;
+    font-family: var(--police-sans);
+    font-size: clamp(1rem, 1.4vw, 1.6rem);
+    color: #9a9a9a;
+    transition: color 0.3s, border-color 0.3s;
+}
+
+.filtre:hover {
+    color: var(--violet);
+    border-color: var(--violet);
+}
+
+/* Le bouton du filtre choisi */
+.filtre.actif {
+    color: var(--blanc);
+    border-color: var(--violet);
+}
+
+/* Un projet filtré est caché */
+.projet.cache {
+    display: none;
+}
+
+/* Petite apparition quand un projet s'affiche */
+.projet {
+    animation: apparition 0.4s;
+}
+
+@keyframes apparition {
+    from { opacity: 0; transform: translateY(15px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+    .projets-grille {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .projets-grille {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Sur téléphone / tablette, il n'y a pas de souris :
+   on affiche donc le prénom en entier (sans masque) */
+@media (hover: none) {
+    .nom-lumiere {
+        -webkit-mask-image: none;
+        mask-image: none;
+    }
+}

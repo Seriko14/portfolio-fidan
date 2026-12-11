@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projets - Serkan</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Overpass+Mono&family=Archivo&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles/style.css">
+    <link rel="stylesheet" href="../styles/projets.css">
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <button class="burger" id="burger" aria-label="Ouvrir le menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="menu" id="menu">
+            <ul>
+                <li><a href="projets.html" class="actif">Projets</a></li>
+                <li><a href="cv.html">CV</a></li>
+                <li><a href="a-propos.html">A propos</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- ===== SECTION PLEIN ÉCRAN : SERKAN ===== -->
+        <section class="hero" id="hero">
+
+            <div class="hero-nom" id="nom">
+                <!-- Calque du fond : le prénom en gris très sombre -->
+                <h1 class="nom-fond">
+                    <span class="lettre">S</span><span class="lettre">e</span><span class="lettre">r</span><span class="lettre">k</span><span class="lettre">a</span><span class="lettre">n</span>
+                </h1>
+
+                <!-- Calque lumineux : le même prénom en blanc, visible seulement autour de la souris -->
+                <p class="nom-lumiere" aria-hidden="true">
+                    <span class="lettre">S</span><span class="lettre">e</span><span class="lettre">r</span><span class="lettre">k</span><span class="lettre">a</span><span class="lettre">n</span>
+                </p>
+            </div>
+
+            <a href="#projets" class="fleche" aria-label="Voir les projets">&darr;</a>
+        </section>
+
+        <!-- ===== LISTE DES PROJETS ===== -->
+        <section class="projets" id="projets">
+            <h2 class="titre-projets">Projets</h2>
+
+            <!-- Boutons de filtre : data-filtre doit être égal au data-categorie des projets -->
+            <div class="filtres">
+                <button class="filtre actif" data-filtre="tous">Tous</button>
+                <button class="filtre" data-filtre="web">Développement web</button>
+                <button class="filtre" data-filtre="creation">Création numérique</button>
+            </div>
+
+            <div class="projets-grille">
+
+                <a href="projet-canopee-crossfit.html" class="projet" data-categorie="web creation">
+                    <img src="../medias/projets/canopeecrossfit/LogoCanopee.png" alt="Mockup d'un sweat Canopée CrossFit">
+                    <span class="projet-tags">Développement web · Création numérique</span>
+                    <h3>Canopée CrossFit</h3>
+                    <p>Refonte du site et de l'identité visuelle d'une vraie salle de CrossFit, en équipe de 5.</p>
+                </a>
+
+                <a href="projet-swan-lake.html" class="projet" data-categorie="creation">
+                    <img src="../medias/projets/swanlake/opera.png" alt="Extrait de l'affiche Swan Lake">
+                    <span class="projet-tags">Création numérique</span>
+                    <h3>Swan Lake</h3>
+                    <p>Affiche promotionnelle réalisée sur Photoshop pour une prestation d'opéra à Paris.</p>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <p>&copy; 2026 - Serkan</p>
+        <a href="mentions-legales.html">Mentions légales</a>
+        <a href="contact.html">Me contacter</a>
+    </footer>
+
+    <script src="../scripts/script.js"></script>
+    <script src="../scripts/projets.js"></script>
+</body>
+</html>

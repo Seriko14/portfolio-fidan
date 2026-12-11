@@ -1,0 +1,173 @@
+/* ===== VARIABLES (couleurs et polices faciles à changer) ===== */
+:root {
+    --fond: #121212;
+    --texte: #a9a9a9;
+    --blanc: #f7f7f7;
+    --bordure: #3a3a3a;
+    --violet: #b730ff;
+    --police-sans: 'Archivo', Arial, sans-serif;
+    --police-titre: 'Oswald', 'Arial Narrow', sans-serif;
+    --police-texte: 'Overpass Mono', 'Courier New', monospace;
+}
+
+/* ===== BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--fond);
+    color: var(--texte);
+    font-family: var(--police-texte);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+ul {
+    list-style: none;
+}
+
+/* ===== HEADER ===== */
+.header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    height: 83px;
+    padding: 0 5%;
+    border-bottom: 1px solid var(--bordure);
+    position: relative;
+}
+
+.menu ul {
+    display: flex;
+    gap: 60px;
+}
+
+.menu a {
+    font-family: var(--police-titre);
+    font-size: 24px;
+    text-transform: uppercase;
+    color: #8a8a8a;
+}
+
+.menu a:hover,
+.menu a.actif {
+    color: var(--blanc);
+}
+
+/* Bouton burger (caché sur ordinateur) */
+.burger {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.burger span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    margin: 5px 0;
+    background-color: var(--blanc);
+}
+
+/* ===== TITRE DE PAGE ===== */
+.titre-page {
+    font-family: var(--police-titre);
+    font-weight: 500;
+    font-size: clamp(4rem, 10vw, 12rem);
+    line-height: 1.1;
+    color: var(--blanc);
+    padding: 50px 2.5% 20px 2.5%;
+}
+
+/* ===== CONTENU DE PAGE ===== */
+.contenu {
+    width: 48%;
+    margin-left: 12.5%;
+    padding-bottom: 100px;
+}
+
+.contenu .photo {
+    width: 74%;
+    margin-bottom: 30px;
+}
+
+.contenu p {
+    font-size: clamp(1rem, 1.5vw, 1.75rem);
+    line-height: 1.2;
+    text-align: justify;
+    margin-bottom: 1.2em;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 50px 5%;
+    border-top: 1px solid var(--bordure);
+    font-size: clamp(0.9rem, 1.3vw, 1.5rem);
+}
+
+.footer a:hover {
+    color: var(--blanc);
+}
+
+/* ===== RESPONSIVE (mobile) ===== */
+@media (max-width: 800px) {
+    .burger {
+        display: block;
+    }
+
+    /* Le menu est caché, le JS ajoute la classe "ouvert" pour l'afficher */
+    .menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--fond);
+        border-bottom: 1px solid var(--bordure);
+        z-index: 10;
+    }
+
+    .menu.ouvert {
+        display: block;
+    }
+
+    .menu ul {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .menu a {
+        display: block;
+        padding: 15px 5%;
+    }
+
+    .contenu {
+        width: 90%;
+        margin: 0 auto;
+    }
+
+    .contenu .photo {
+        width: 100%;
+    }
+
+    .footer {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}

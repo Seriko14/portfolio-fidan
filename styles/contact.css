@@ -1,0 +1,51 @@
+/* ===== PAGE CONTACT (le CSS commun est dans style.css) ===== */
+
+.contact {
+    padding: 0 2.4% 100px 2.4%;
+}
+
+.contact-intro {
+    font-family: var(--police-sans);
+    font-size: clamp(1rem, 1.6vw, 1.9rem);
+    color: #9a9a9a;
+    margin-bottom: 25px;
+}
+
+/* Une ligne = un titre à gauche + un lien à droite */
+.contact-ligne {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 0;
+    margin-bottom: 30px;
+    border-top: 1px solid var(--bordure);
+    border-bottom: 1px solid var(--bordure);
+}
+
+.contact-ligne h2 {
+    font-family: var(--police-titre);
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: clamp(1.5rem, 2vw, 2.3rem);
+    color: #8a8a8a;
+}
+
+.contact-ligne a {
+    font-family: var(--police-sans);
+    font-size: clamp(1.4rem, 2.4vw, 2.9rem);
+    color: var(--blanc);
+}
+
+/* Le violet apparaît au survol du lien */
+.contact-ligne a:hover {
+    color: var(--violet);
+}
+
+/* ===== RESPONSIVE (mobile) ===== */
+@media (max-width: 800px) {
+    .contact-ligne {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}

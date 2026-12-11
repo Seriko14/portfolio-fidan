@@ -1,0 +1,454 @@
+/* ===== PAGES DE DÉTAIL D'UN PROJET (le CSS commun est dans style.css) ===== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ----- Lien de retour ----- */
+.retour {
+    display: inline-block;
+    margin: 30px 2.4% 0 2.4%;
+    font-family: var(--police-titre);
+    font-size: 22px;
+    text-transform: uppercase;
+    color: #8a8a8a;
+}
+
+.retour:hover {
+    color: var(--violet);
+}
+
+/* ----- Titre et résumé ----- */
+.titre-projet {
+    font-size: clamp(3rem, 8vw, 9rem);
+    padding-bottom: 10px;
+}
+
+.projet-resume {
+    padding: 0 2.4% 50px 2.4%;
+    max-width: 1000px;
+    font-family: var(--police-sans);
+    font-size: clamp(1.1rem, 1.6vw, 1.9rem);
+    line-height: 1.4;
+    color: #9a9a9a;
+}
+
+/* ----- Fiche d'identité du projet ----- */
+.fiche {
+    padding: 0 2.4% 70px 2.4%;
+}
+
+.fiche-ligne {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 40px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--bordure);
+}
+
+.fiche-ligne:first-child {
+    border-top: 1px solid var(--bordure);
+}
+
+.fiche-ligne h2 {
+    font-family: var(--police-titre);
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: clamp(1.2rem, 1.6vw, 1.9rem);
+    color: #8a8a8a;
+    flex-shrink: 0;
+}
+
+.fiche-ligne p {
+    font-family: var(--police-sans);
+    font-size: clamp(1rem, 1.5vw, 1.8rem);
+    color: var(--blanc);
+    text-align: right;
+}
+
+/* ----- Visuels ----- */
+.logo-boite {
+    background-color: #f7f7f7;
+    padding: 50px 20px;
+    margin: 0 2.4% 70px 2.4%;
+    display: flex;
+    justify-content: center;
+}
+
+.logo-boite img {
+    width: 100%;
+    max-width: 520px;
+}
+
+/* Affiche à gauche (qui reste visible au scroll), texte à droite */
+.projet-corps {
+    display: grid;
+    grid-template-columns: 36% 1fr;
+    gap: 60px;
+    padding: 0 2.4%;
+}
+
+.projet-affiche {
+    position: sticky;
+    top: 30px;
+    align-self: start;
+}
+
+.projet-affiche img {
+    width: 100%;
+    border: 1px solid var(--bordure);
+}
+
+/* ----- Méthode STAR ----- */
+.star {
+    border-top: 1px solid var(--bordure);
+}
+
+/* Version pleine largeur (page Canopée) */
+.star-large {
+    padding: 0 2.4%;
+}
+
+.star-ligne {
+    display: grid;
+    grid-template-columns: clamp(110px, 14vw, 220px) 1fr;
+    gap: 30px;
+    padding: 50px 0;
+    border-bottom: 1px solid var(--bordure);
+}
+
+.star-lettre {
+    font-family: var(--police-titre);
+    font-weight: 500;
+    font-size: clamp(4.5rem, 8vw, 9rem);
+    line-height: 0.9;
+    color: var(--blanc);
+}
+
+.star-nom {
+    font-family: var(--police-titre);
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: clamp(1.1rem, 1.5vw, 1.8rem);
+    color: #8a8a8a;
+    margin-top: 10px;
+}
+
+.star-texte p {
+    font-family: var(--police-sans);
+    font-size: clamp(1rem, 1.4vw, 1.6rem);
+    line-height: 1.5;
+    color: #9a9a9a;
+    margin-bottom: 1em;
+}
+
+.star-texte strong {
+    font-weight: 500;
+    color: var(--blanc);
+}
+
+.star-texte ul {
+    margin: 0 0 1em 0;
+}
+
+.star-texte li {
+    font-family: var(--police-sans);
+    font-size: clamp(1rem, 1.4vw, 1.6rem);
+    line-height: 1.5;
+    color: #9a9a9a;
+    padding: 6px 0 6px 25px;
+    position: relative;
+}
+
+.star-texte li::before {
+    content: "–";
+    position: absolute;
+    left: 0;
+    color: var(--violet);
+}
+
+/* ----- Étapes / chronologie ----- */
+.etapes {
+    border-left: 1px solid var(--bordure);
+    margin: 10px 0 0 8px;
+    padding-left: 35px;
+}
+
+.etape {
+    position: relative;
+    padding-bottom: 35px;
+}
+
+.etape:last-child {
+    padding-bottom: 0;
+}
+
+.etape::before {
+    content: "";
+    position: absolute;
+    left: -43px;
+    top: 6px;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background-color: var(--fond);
+    border: 2px solid var(--violet);
+}
+
+.etape-date {
+    font-family: var(--police-titre);
+    text-transform: uppercase;
+    font-size: clamp(1rem, 1.3vw, 1.5rem);
+    color: #8a8a8a;
+}
+
+.etape h3 {
+    font-family: var(--police-titre);
+    font-weight: 400;
+    font-size: clamp(1.4rem, 1.9vw, 2.2rem);
+    color: var(--blanc);
+    margin: 2px 0 6px 0;
+}
+
+.etape p {
+    margin-bottom: 0;
+}
+
+.legende {
+    font-family: var(--police-sans);
+    font-size: 0.95rem;
+    color: #6f6f6f;
+    margin-top: 25px;
+}
+
+/* ----- Blocs pleine largeur ----- */
+.bloc {
+    padding: 70px 2.4% 80px 2.4%;
+    border-top: 1px solid var(--bordure);
+}
+
+.bloc-titre {
+    font-family: var(--police-titre);
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: clamp(1.6rem, 2.1vw, 2.5rem);
+    color: #8a8a8a;
+    margin-bottom: 30px;
+}
+
+.bloc-intro {
+    max-width: 900px;
+    font-family: var(--police-sans);
+    font-size: clamp(1rem, 1.4vw, 1.6rem);
+    line-height: 1.5;
+    color: #9a9a9a;
+    margin-bottom: 30px;
+}
+
+/* Liste « ce que j'ai fait » */
+.contributions li {
+    display: grid;
+    grid-template-columns: 35% 1fr;
+    gap: 30px;
+    padding: 25px 0;
+    border-bottom: 1px solid var(--bordure);
+}
+
+.contributions li:first-child {
+    border-top: 1px solid var(--bordure);
+}
+
+.contributions h3 {
+    font-family: var(--police-titre);
+    font-weight: 400;
+    font-size: clamp(1.4rem, 1.9vw, 2.2rem);
+    color: var(--blanc);
+}
+
+.contributions p {
+    font-family: var(--police-sans);
+    font-size: clamp(1rem, 1.4vw, 1.6rem);
+    line-height: 1.5;
+    color: #9a9a9a;
+}
+
+/* Cartes « défi » */
+.defis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.defi {
+    padding: 30px;
+    border: 1px solid var(--bordure);
+}
+
+.defi h3 {
+    font-family: var(--police-titre);
+    font-weight: 400;
+    font-size: clamp(1.4rem, 1.9vw, 2.2rem);
+    color: var(--blanc);
+    margin-bottom: 12px;
+}
+
+.defi p {
+    font-family: var(--police-sans);
+    font-size: clamp(1rem, 1.2vw, 1.4rem);
+    line-height: 1.5;
+    color: #9a9a9a;
+}
+
+/* ----- Compétences ----- */
+.competences {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+}
+
+.pastilles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.pastille {
+    padding: 12px 15px;
+    border: 1px solid var(--bordure);
+    border-radius: 40px;
+    font-family: var(--police-sans);
+    font-size: clamp(1rem, 1.4vw, 1.6rem);
+    color: #9a9a9a;
+}
+
+/* ----- Galerie ----- */
+.galerie {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.galerie-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+/* Deux galeries l'une sous l'autre : un peu d'espace entre elles */
+.galerie + .galerie {
+    margin-top: 40px;
+}
+
+.figma-embed {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    border: 1px solid var(--bordure);
+    background-color: #1a1a1a;
+}
+
+.galerie figure img {
+    width: 100%;
+    border: 1px solid var(--bordure);
+}
+
+.galerie figcaption {
+    font-family: var(--police-sans);
+    font-size: 1rem;
+    color: #8a8a8a;
+    margin-top: 10px;
+}
+
+/* ----- Boutons et navigation ----- */
+.bouton-projet {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 1px solid var(--bordure);
+    border-radius: 40px;
+    font-family: var(--police-sans);
+    font-size: clamp(1rem, 1.4vw, 1.6rem);
+    color: #9a9a9a;
+    margin: 30px 20px 0 0;
+    transition: color 0.3s, border-color 0.3s;
+}
+
+.bouton-projet:hover {
+    color: var(--violet);
+    border-color: var(--violet);
+}
+
+.projet-nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 50px 2.4% 100px 2.4%;
+    border-top: 1px solid var(--bordure);
+    font-family: var(--police-titre);
+    font-size: clamp(1.4rem, 2vw, 2.4rem);
+    text-transform: uppercase;
+    color: #8a8a8a;
+}
+
+.projet-nav a:hover {
+    color: var(--violet);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+    .projet-corps {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .projet-affiche {
+        position: static;
+        max-width: 500px;
+    }
+
+    .defis,
+    .galerie {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    /* Sur tablette, les aperçus Figma passent l'un sous l'autre */
+    .galerie-2 {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 700px) {
+    .fiche-ligne {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+    .fiche-ligne p {
+        text-align: left;
+    }
+
+    .star-ligne {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .contributions li {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .competences,
+    .defis,
+    .galerie,
+    .galerie-2 {
+        grid-template-columns: 1fr;
+    }
+
+    /* Sur téléphone, l'aperçu Figma est plus haut que large */
+    .figma-embed {
+        aspect-ratio: 4 / 5;
+    }
+
+    .projet-nav {
+        flex-direction: column;
+        gap: 20px;
+    }
+}

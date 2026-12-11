@@ -1,0 +1,194 @@
+/* ===== PAGE CV (le CSS commun est dans style.css) ===== */
+
+/* ----- Haut de page : photo + infos ----- */
+.cv-haut {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px 2.4% 100px 2.4%;
+}
+
+.cv-photo {
+    width: 19%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    margin-left: 15px;
+}
+
+.cv-infos {
+    width: 62%;
+}
+
+.cv-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--bordure);
+}
+
+.cv-info h2 {
+    font-family: var(--police-titre);
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: clamp(1.3rem, 1.7vw, 2rem);
+    color: #8a8a8a;
+}
+
+.cv-info p,
+.cv-info a {
+    font-family: var(--police-sans);
+    font-size: clamp(1.2rem, 1.8vw, 2.1rem);
+    color: var(--blanc);
+}
+
+.cv-info a:hover {
+    color: var(--violet);
+}
+
+/* ----- Sections (Formation, Logiciels, ...) ----- */
+.cv-section {
+    padding: 70px 2.4% 90px 2.4%;
+    border-top: 1px solid var(--bordure);
+}
+
+.cv-titre {
+    font-family: var(--police-titre);
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: clamp(1.6rem, 2.1vw, 2.5rem);
+    color: #8a8a8a;
+    margin-bottom: 25px;
+}
+
+/* ----- Formation ----- */
+.formation-ligne {
+    display: flex;
+    align-items: center;
+    padding: 20px 0;
+    border-bottom: 1px solid var(--bordure);
+}
+
+.formation-gauche {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    width: 28%;
+    flex-shrink: 0;
+}
+
+.formation-logo {
+    width: 112px;
+    height: 112px;
+    padding: 12px;
+    border: 1px solid var(--bordure);
+    border-radius: 20px;
+    background-color: #0d0d0d;
+    object-fit: contain;
+}
+
+.formation-date {
+    font-family: var(--police-titre);
+    font-size: clamp(1.5rem, 2.2vw, 2.6rem);
+    color: #8a8a8a;
+}
+
+.formation-diplome {
+    font-family: var(--police-titre);
+    font-weight: 400;
+    font-size: clamp(1.4rem, 2vw, 2.3rem);
+    color: var(--blanc);
+}
+
+.formation-lieu {
+    font-family: var(--police-sans);
+    font-size: clamp(1rem, 1.4vw, 1.6rem);
+    color: #8a8a8a;
+    margin-top: 8px;
+}
+
+/* ----- Pastilles (logiciels, langages, langues) ----- */
+.cv-sous-titre {
+    margin-top: 40px;
+}
+
+.pastilles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding-left: 15px;
+}
+
+.pastille {
+    padding: 12px 15px;
+    border: 1px solid var(--bordure);
+    border-radius: 40px;
+    font-family: var(--police-sans);
+    font-size: clamp(1rem, 1.5vw, 1.7rem);
+    color: #9a9a9a;
+}
+
+/* ----- Centres d'intérêt ----- */
+.interet {
+    padding: 25px 15px;
+    border-bottom: 1px solid var(--bordure);
+    font-family: var(--police-sans);
+    font-size: clamp(1rem, 1.5vw, 1.7rem);
+    color: #9a9a9a;
+}
+
+.interet strong {
+    font-weight: 400;
+    font-size: 1.1em;
+    color: var(--blanc);
+    margin-right: 10px;
+}
+
+/* ----- Télécharger le CV ----- */
+.cv-telecharger {
+    padding-bottom: 130px;
+}
+
+.cv-telecharger a {
+    font-family: var(--police-titre);
+    text-transform: uppercase;
+    font-size: clamp(1.6rem, 2.1vw, 2.5rem);
+    color: #8a8a8a;
+}
+
+/* Le violet apparaît au survol */
+.cv-telecharger a:hover {
+    color: var(--violet);
+}
+
+/* ===== RESPONSIVE (mobile) ===== */
+@media (max-width: 800px) {
+    .cv-haut {
+        flex-direction: column;
+        gap: 30px;
+    }
+
+    .cv-photo {
+        width: 60%;
+        margin-left: 0;
+    }
+
+    .cv-infos {
+        width: 100%;
+    }
+
+    .formation-ligne {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .formation-gauche {
+        width: 100%;
+    }
+
+    .pastilles {
+        gap: 15px;
+        padding-left: 0;
+    }
+}
