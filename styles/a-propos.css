@@ -1,0 +1,65 @@
+/* ===== PAGE A PROPOS (le CSS commun est dans style.css) ===== */
+
+/* Deux colonnes : la photo à gauche, le texte à droite */
+.apropos {
+    display: grid;
+    grid-template-columns: 5fr 7fr;
+    gap: 6%;
+    align-items: start;
+    padding: 20px 2.4% 120px 2.4%;
+}
+
+/* La photo reste visible pendant qu'on lit le texte */
+.apropos-photo {
+    position: sticky;
+    top: 30px;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+/* ----- Texte ----- */
+.apropos-texte {
+    max-width: 42em;                /* des lignes pas trop longues = plus facile à lire */
+}
+
+/* Petit trait violet au-dessus du texte */
+.apropos-texte::before {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 3px;
+    margin-bottom: 35px;
+    background-color: var(--violet);
+}
+
+.apropos-texte p {
+    margin-bottom: 1.4em;
+    font-family: var(--police-sans);
+    font-size: clamp(1.05rem, 1.3vw, 1.45rem);
+    line-height: 1.7;
+    text-align: justify;              
+    color: #9a9a9a;
+}
+
+/* Premier paragraphe : plus grand et plus clair, comme une introduction */
+.apropos-texte .apropos-intro {
+    font-size: clamp(1.4rem, 2vw, 2.3rem);
+    line-height: 1.4;
+    color: var(--blanc);
+}
+
+/* ===== RESPONSIVE (mobile) ===== */
+@media (max-width: 800px) {
+    .apropos {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding-bottom: 80px;
+    }
+
+    .apropos-photo {
+        position: static;
+        width: 70%;
+        max-width: 380px;
+    }
+}
