@@ -8,6 +8,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500&family=Overpass+Mono&family=Archivo&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../styles/style.css">
     <link rel="stylesheet" href="../styles/projet-detail.css">
+    <link rel="stylesheet" href="../styles/composants-projet.css">
 </head>
 <body>
 
@@ -323,27 +324,60 @@
 
             </div>
 
+            <!-- Le Gantt et le carrousel devis / facture ont exactement la même taille (classe "cadre") -->
             <div class="galerie galerie-2">
                 <figure>
-                    <img src="../medias/projets/canopeecrossfit/diagrammegantt.png" alt="Diagramme de Gantt du projet">
+                    <div class="cadre">
+                        <img src="../medias/projets/canopeecrossfit/diagrammegantt.png" alt="Diagramme de Gantt du projet">
+                    </div>
                     <figcaption>Extrait du diagramme de Gantt du projet</figcaption>
                 </figure>
-            </div>
 
-            <div class="galerie galerie-2">
+                <!-- Carrousel : pour ajouter un élément, copie un bloc "carrousel-slide" -->
                 <figure>
-                    <img src="../medias/projets/canopeecrossfit/modeledevis.png" alt="Modèle de devis">
-                    <figcaption>Modèle de devis</figcaption>
+                    <div class="carrousel">
+                        <div class="cadre">
+                            <div class="carrousel-slide actif" data-legende="Modèle de devis">
+                                <img src="../medias/projets/canopeecrossfit/modeledevis.png" alt="Modèle de devis">
+                            </div>
+                            <div class="carrousel-slide" data-legende="Modèle de facture">
+                                <img src="../medias/projets/canopeecrossfit/modelefacture.png" alt="Modèle de facture">
+                            </div>
+                        </div>
+                        <div class="carrousel-barre">
+                            <button class="carrousel-fleche precedent" aria-label="Élément précédent">&larr;</button>
+                            <span class="carrousel-legende"></span>
+                            <button class="carrousel-fleche suivant" aria-label="Élément suivant">&rarr;</button>
+                        </div>
+                    </div>
                 </figure>
             </div>
 
+        </section>
+
+        <!-- ===== AUDITS ET CHARTE GRAPHIQUE (aperçu PDF, côte à côte) ===== -->
+        <section class="bloc">
+            <h2 class="bloc-titre">Audits et charte graphique</h2>
+
             <div class="galerie galerie-2">
                 <figure>
-                    <img src="../medias/projets/canopeecrossfit/modelefacture.png" alt="Modèle de facture">
-                    <figcaption>Modèle de facture</figcaption>
+                    <div class="cadre">
+                        <object class="pdf-embed" data="../medias/projets/canopeecrossfit/BenchmarkCanopee.pdf#view=FitH" type="application/pdf">
+                            <p class="pdf-secours">Votre navigateur ne peut pas afficher ce PDF ici. <a href="../medias/projets/canopeecrossfit/BenchmarkCanopee.pdf" target="_blank" rel="noopener">Ouvrir le PDF</a></p>
+                        </object>
+                    </div>
+                    <figcaption>Audit des codes graphiques du secteur</figcaption>
+                </figure>
+
+                <figure>
+                    <div class="cadre">
+                        <object class="pdf-embed" data="../medias/projets/canopeecrossfit/CharteGraphiqueCanopee.pdf#view=FitH" type="application/pdf">
+                            <p class="pdf-secours">Votre navigateur ne peut pas afficher ce PDF ici. <a href="../medias/projets/canopeecrossfit/CharteGraphiqueCanopee.pdf" target="_blank" rel="noopener">Ouvrir le PDF</a></p>
+                        </object>
+                    </div>
+                    <figcaption>Charte graphique</figcaption>
                 </figure>
             </div>
-
         </section>
 
         <!-- ===== NAVIGATION ===== -->
@@ -361,5 +395,6 @@
     </footer>
 
     <script src="../scripts/script.js"></script>
+    <script src="../scripts/projet-detail.js"></script>
 </body>
 </html>

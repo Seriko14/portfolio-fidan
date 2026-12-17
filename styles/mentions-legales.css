@@ -1,0 +1,79 @@
+/* ===== PAGE MENTIONS LÉGALES (le CSS commun est dans style.css) ===== */
+
+.mentions {
+    width: 62%;
+    margin-left: 12.5%;
+    padding-bottom: 100px;
+}
+
+.mentions h2 {
+    margin: 50px 0 15px 0;
+    padding-top: 30px;
+    border-top: 1px solid var(--bordure);
+    font-family: var(--police-titre);
+    font-weight: 400;
+    text-transform: uppercase;
+    font-size: clamp(1.5rem, 2vw, 2.4rem);
+    color: #8a8a8a;
+}
+
+/* Le premier titre n'a pas de trait au-dessus */
+.mentions h2:first-child {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 0;
+}
+
+.mentions p,
+.mentions li {
+    margin-bottom: 12px;
+    font-family: var(--police-sans);
+    font-size: clamp(1rem, 1.3vw, 1.5rem);
+    line-height: 1.6;
+    color: #9a9a9a;
+}
+
+.mentions ul li {
+    position: relative;
+    padding-left: 25px;
+}
+
+.mentions ul li::before {
+    content: "–";
+    position: absolute;
+    left: 0;
+    color: var(--violet);
+}
+
+.mentions strong {
+    font-weight: 500;
+    color: var(--blanc);
+}
+
+.mentions a {
+    color: var(--blanc);
+    text-decoration: underline;
+}
+
+.mentions a:hover {
+    color: var(--violet);
+}
+
+/* Les informations qu'il reste à compléter apparaissent en violet */
+.a-completer {
+    color: var(--violet);
+}
+
+.mise-a-jour {
+    margin-top: 40px;
+    font-size: 0.95rem;
+    color: #6f6f6f;
+}
+
+/* ===== RESPONSIVE (mobile) ===== */
+@media (max-width: 800px) {
+    .mentions {
+        width: 90%;
+        margin: 0 auto;
+    }
+}

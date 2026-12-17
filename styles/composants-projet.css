@@ -1,0 +1,146 @@
+/* ===== COMPOSANTS RÉUTILISABLES DES PAGES PROJET =====
+   - .cadre      : cadre de taille fixe (image, carrousel, PDF)
+   - .carrousel  : plusieurs éléments dans un même cadre, avec des flèches
+   - .pdf-embed  : aperçu d'un PDF dans le cadre
+   - .lightbox   : image affichée en grand sur tout l'écran (créée par le JS)
+   À utiliser avec projet-detail.css et projet-detail.js */
+
+/* ----- Cadre : même taille pour le Gantt, les carrousels et les PDF ----- */
+.cadre {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;          /* pour changer la taille, modifie cette ligne */
+    background-color: #0d0d0d;
+    border: 1px solid var(--bordure);
+    overflow: hidden;
+}
+
+/* L'image est entièrement visible dans le cadre, sans être coupée */
+.galerie .cadre img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border: 0;
+}
+
+/* ----- Carrousel ----- */
+.carrousel-slide {
+    display: none;
+    width: 100%;
+    height: 100%;
+}
+
+.carrousel-slide.actif {
+    display: block;
+}
+
+.carrousel-barre {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-top: 12px;
+}
+
+.carrousel-legende {
+    flex: 1;
+    text-align: center;
+    font-family: var(--police-sans);
+    font-size: 1rem;
+    color: #8a8a8a;
+}
+
+.carrousel-fleche {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--bordure);
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+    font-size: 1.3rem;
+    color: #9a9a9a;
+    transition: color 0.3s, border-color 0.3s;
+}
+
+.carrousel-fleche:hover {
+    color: var(--violet);
+    border-color: var(--violet);
+}
+
+/* ----- Aperçu d'un PDF ----- */
+.pdf-embed {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.pdf-secours {
+    padding: 30px;
+    font-family: var(--police-sans);
+    color: #9a9a9a;
+}
+
+.pdf-secours a {
+    color: var(--blanc);
+    text-decoration: underline;
+}
+
+.pdf-secours a:hover {
+    color: var(--violet);
+}
+
+/* ----- Images qu'on peut agrandir ----- */
+.galerie img,
+.logo-boite img,
+.projet-affiche img {
+    cursor: zoom-in;
+}
+
+/* ----- Image affichée en grand (lightbox) ----- */
+.lightbox {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background-color: rgba(0, 0, 0, 0.92);
+    cursor: zoom-out;
+}
+
+.lightbox.ouvert {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 92vw;
+    max-height: 90vh;
+    object-fit: contain;
+}
+
+.lightbox-fermer {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 3rem;
+    line-height: 1;
+    color: var(--blanc);
+}
+
+.lightbox-fermer:hover {
+    color: var(--violet);
+}
+
+/* ===== RESPONSIVE (mobile) ===== */
+@media (max-width: 700px) {
+    .cadre {
+        aspect-ratio: 4 / 5;
+    }
+}
